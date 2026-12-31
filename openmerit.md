@@ -12,7 +12,7 @@ Agents, their tasks and the model each task runs on in production, read from the
 
 | Task | Model | Scope | Read from |
 | --- | --- | --- | --- |
-| moderate-listing | openrouter/openai/gpt-5-mini | default | code: src/moderate.ts:21 (model: "openai/gpt-5-mini") |
+| moderate-listing | openrouter/openai/gpt-5-mini | default | code: src/moderate.ts:26 (model: "openai/gpt-5-mini") |
 
 ## Changes
 
