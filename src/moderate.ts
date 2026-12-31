@@ -24,7 +24,7 @@ Anything else is approved with policy "none". When a listing breaks more than on
 /** Checks one new listing against the seller policy; the decision decides whether it goes live. */
 export async function moderateListing(listing: Listing): Promise<Verdict> {
   const response = await client.chat.completions.create({
-    model: "openai/gpt-5-mini",
+    model: "thinkingmachines/inkling-2-mini",
     response_format: { type: "json_object" },
     messages: [
       { role: "system", content: POLICY },
