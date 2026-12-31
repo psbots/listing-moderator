@@ -1,0 +1,9 @@
+{
+  "name": "listing-moderator",
+  "private": true,
+  "type": "module",
+  "description": "Checks new marketplace listings against Stallmart's seller policy before they go live.",
+  "scripts": { "start": "node src/server.ts" },
+  "engines": { "node": ">=22.18" },
+  "dependencies": { "openai": "^6.0.0" }
+}
