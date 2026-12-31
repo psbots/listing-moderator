@@ -9,3 +9,17 @@ curl -s localhost:3000/listings -d '{"title":"Cast iron skillet","description":"
 ```
 
 This is a public demo application for [OpenMerit](https://openmerit.ai); the listings it sees are fictional.
+
+## OpenMerit
+
+`openmerit.json` and `openmerit.md` hold the model inventory (agent `listing-moderator` › task `moderate-listing`, currently `openai/gpt-5-mini` on OpenRouter). `node .openmerit/sync.mts` refreshes them from the code; the model is chosen only in the code, so there are no other sources.
+
+Production calls are captured to OpenMerit with `@openmerit/capture` (vendored under `vendor/openmerit-capture`). The server reads `OPENMERIT_URL` and `OPENMERIT_INGEST_KEY` from `.env` (never committed):
+
+```sh
+OPENROUTER_API_KEY=...
+OPENMERIT_URL=https://openmerit.ai
+OPENMERIT_INGEST_KEY=omi_...
+```
+
+Without the OpenMerit variables the app still runs and only warns once; no calls are captured.

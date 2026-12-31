@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "code",
+      "reads": "src/moderate.ts: the model each chat.completions.create call site names in the code",
+      "access": "The repository at the checked-out commit; no credential",
+      "command": "node .openmerit/readers/code.mts"
+    }
+  ],
+  "agents": [
+    {
+      "name": "listing-moderator",
+      "tasks": [
+        {
+          "name": "moderate-listing",
+          "description": "Checks one new listing against the seller policy; the decision decides whether it goes live",
+          "models": [
+            {
+              "scope": "default",
+              "model": "openai/gpt-5-mini",
+              "provider": "openrouter",
+              "via": "src/moderate.ts:21 (model: \"openai/gpt-5-mini\")",
+              "source": "code"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-12-31T09:24:40.428Z",
+      "type": "baseline",
+      "tasks": 1,
+      "models": 1
+    }
+  ]
+}

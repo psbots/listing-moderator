@@ -1,6 +1,11 @@
 import OpenAI from "openai";
+import { createCapture } from "@openmerit/capture";
 
-const client = new OpenAI({ baseURL: "https://openrouter.ai/api/v1", apiKey: process.env.OPENROUTER_API_KEY });
+const capture = createCapture();
+const client = capture.wrapOpenAI(
+  new OpenAI({ baseURL: "https://openrouter.ai/api/v1", apiKey: process.env.OPENROUTER_API_KEY }),
+  { task: "listing-moderator/moderate-listing" },
+);
 
 export interface Listing { title: string; description: string; category: string; priceUsd: number }
 export interface Verdict { decision: "approve" | "review" | "reject"; policy: string; reason: string }

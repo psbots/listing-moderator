@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "description": "Checks new marketplace listings against Stallmart's seller policy before they go live.",
-  "scripts": { "start": "node src/server.ts" },
+  "scripts": { "start": "node --env-file-if-exists=.env src/server.ts" },
   "engines": { "node": ">=22.18" },
-  "dependencies": { "openai": "^6.0.0" }
+  "dependencies": { "@openmerit/capture": "file:vendor/openmerit-capture", "openai": "^6.0.0" }
 }
